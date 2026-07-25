@@ -1,45 +1,42 @@
-// Aqui criamos um novo tipo para prioridade, complete esse campo com os tipos de prioridade desejados
-type Prioridade = "";
+type Prioridade = "baixa" | "media" | "alta";
 
 interface Tarefa {
-  // Nessa interface adicione as propriedades que serão usadas para uma tarefa
+  titulo: string;
+  prioridade: Prioridade;
+  categoria?: string;
 }
 
-// Para que esse array receba Tarefas, o que devemos fazer?
-const listaDeTarefas: any[] = [];
+const listaDeTarefas: Tarefa[] = [];
 
-/**
- * Cria um novo objeto Tarefa, adiciona ao array listaDeTarefas e retorna uma mensagem.
- * @param titulo - Texto descritivo da tarefa
- * @param prioridade - Nível de prioridade ("baixa" | "media" | "alta")
- * @param categoria - Categoria OPCIONAL da tarefa
- * @returns Mensagem de sucesso (string)
- */
-//Complete com os argumentos devidamente tipados e implemente essa função
-//"any" seria o tipagem ideal para o retorno dessa função?
-function adicionarTarefa() : any  {
+function adicionarTarefa(titulo: string, prioridade: Prioridade, categoria?: string) : string  {
+  const novaTarefa: Tarefa = {
+    titulo: titulo,
+    prioridade: prioridade,
+    categoria: categoria
+  };
+  
+  listaDeTarefas.push(novaTarefa);
 
+  return "Tarefa adicionada!";
 }
 
-/**
- * Filtra as tarefas registradas com base na prioridade informada.
- * @param prioridade - Nível de prioridade a ser filtrado
- * @returns Lista contendo apenas as tarefas que correspondem à prioridade
- */
-//Complete com os argumentos devidamente tipados e implemente essa função
-//"any" seria o tipagem ideal para o retorno dessa função?
-function listarTarefasPorPrioridade(): any{
-
+function listarTarefasPorPrioridade(prioridade: Prioridade): Tarefa[] {
+  return listaDeTarefas.filter(function (tarefa) {
+    return tarefa.prioridade === prioridade;
+  });
 }
 
+console.log(adicionarTarefa("Ver as aulas do TT", "alta", "Estudo"));
+console.log(adicionarTarefa("Fazer compras", "baixa"));
+console.log(adicionarTarefa("Praticar exercícios", "alta", "Saúde"));
 
-//remova os comentarios conforme implemente as funções para testá-las
-/*---------------------------------
-    TESTE SUAS FUNÇÔES AQUI!
----------------------------------*/
+console.log("Tarefas de alta prioridade:", listarTarefasPorPrioridade("alta"));
 
-//console.log(adicionarTarefa("Ver as aulas do TT", "alta", "Estudo"));
-//console.log(adicionarTarefa("Fazer compras", "baixa"));
-//console.log(adicionarTarefa("Praticar exercícios", "alta", "Saúde"));
+//novos testes
 
-//console.log("Tarefas de alta prioridade:", listarTarefasPorPrioridade("alta"));
+console.log(adicionarTarefa("Lavar louca", "media"));
+console.log(adicionarTarefa("Arrumar o quarto", "baixa", "Limpeza"));
+console.log(adicionarTarefa("MArcar consulta", "alta", "Saude"));
+
+console.log("Tarefas de baixa prioridade:", listarTarefasPorPrioridade("baixa"));
+console.log("Tarefas de media prioridade:", listarTarefasPorPrioridade("media"));
